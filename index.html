@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+    <meta charset="UTF-8">
+    <title>calculator app</title>
+    <style>
+        body{
+            font-family: Arial, Helvetica, sans-serif;
+            background: #333;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+
+        }
+.calculator{
+    background: #222;
+    padding:20px;
+    border-radius:15px;
+    width: 300px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+
+}
+#display{
+    width: 100%;
+    height: 60px;
+    font-size: 24px;
+    text-align: right;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 10px;
+}
+.buttons{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+button{
+    padding: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #333;
+    color: white;
+    cursor: pointer;
+}
+button:hover{
+    background: #555;
+}
+.vault{
+    display: none;
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:#000;
+    colour:white;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+.vault h1{
+    color: #00ff88;
+}
+    </style>
+    </html>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" disabled>
+        <div class="buttons">
+            <button onclick="press('7')">7</button>
+            <button onclick="press('8')">8</button>
+            <button onclick="press('9')">9</button>
+            <button onclick="press('/')">/</button>
+            <button onclick="press('4')">4</button>
+            <button onclick="press('5')">5</button>
+            <button onclick="press('6')">6</button>
+            <button onclick="press('*')">*</button>
+            <button onclick="press('1')">1</button>
+            <button onclick="press('2')">2</button>
+            <button onclick="press('3')">3</button>
+            <button onclick="press('-')">-</button>
+            <button onclick="press('0')">0</button>
+            <button onclick="press('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="press('+')">+</button>
+            <button onclick="clearDisplay()">C</button>
+        </div>
+    </div>
+    <div class="vault" id="vault">
+        <h1>Welcome to the vault!</h1>
+        <p>This is a secret area of the calculator.</p>
+        <button onclick="closeVault()">Close Vault</button>
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let secretpin = '1234'; //change this
+        function press(value){
+            display.value += value;
+        }
+        function clearDisplay(){
+            display.value = '';
+        }
+        function calculate(){
+            if(display.value === secretpin){
+                openVault();
+                display.value = '';
+                return;
+            }
+            try{
+                display.value = eval(display.value);
+            }catch{
+                display.value = 'Error';
+            }
+            }
+            function openVault(){
+                document.getElementById('vault').style.display = 'flex';
+            }
+            function closeVault(){
+                document.getElementById('vault').style.display = 'none';
+            }
+    </script>
+
+    </body>
+</html>
